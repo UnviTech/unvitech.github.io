@@ -1,0 +1,70 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+    <a class="name" href="#main">Unai Villar</a>
+    <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="hero wrap">
+        <div>
+            <h1>I’m Unai, a .NET and <span class="nowrap">T-SQL</span> developer in Barcelona.</h1>
+            <p class="lead">
+                I build ASP.NET Core APIs, the Blazor apps that use them and the SQL Server
+                databases underneath. I’m a junior developer at Aliernet, and I build my own
+                open-source tools too.
+            </p>
+            <p class="actions">
+                <a class="button" href="mailto:@Profile.Email">Email me</a>
+                <a href="@Profile.GitHub">GitHub</a>
+                <a href="@Profile.LinkedIn">LinkedIn</a>
+            </p>
+        </div>
+        <img src="img/unai.jpg" width="880" height="1100" alt="Unai Villar smiling, wearing round black glasses and a white shirt" />
+    </section>
+
+    <ProjectList />
+
+    <section id="background" class="background wrap">
+        <h2>Background</h2>
+
+        <div class="columns">
+            <div>
+                <h3>Work and studies</h3>
+                <MilestoneList Items="Profile.Milestones" />
+            </div>
+            <div>
+                <h3>Courses</h3>
+                <MilestoneList Items="Profile.Courses" />
+            </div>
+        </div>
+
+        <h3>What I work with</h3>
+        <dl class="skills">
+            @foreach (var group in Profile.Skills)
+            {
+                <div>
+                    <dt>@group.Name</dt>
+                    <dd>@group.Items</dd>
+                </div>
+            }
+        </dl>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <h2>Hiring, or have something to build?</h2>
+            <p>Tell me about the role or the project.</p>
+            <a class="email" href="mailto:@Profile.Email">@Profile.Email</a>
+        </div>
+    </section>
+</main>
+
+<footer class="wrap">
+    <p>Built with Blazor WebAssembly. <a href="@(Profile.GitHub)/unvitech.github.io">See the code</a></p>
+    <p><a href="@Profile.GitHub">GitHub</a> <a href="@Profile.LinkedIn">LinkedIn</a></p>
+</footer>

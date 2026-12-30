@@ -1,0 +1,52 @@
+<article class="band @Project.Theme">
+    <div class="wrap">
+        <div class="about">
+            <h3><img src="@Project.Logo" width="56" height="56" alt="" />@Project.Name</h3>
+            <p class="dates">@Project.Dates</p>
+            <p class="summary">@Project.Summary</p>
+            <p>@Project.Highlight</p>
+            <ul class="stack" aria-label="Technologies">
+                @foreach (var technology in Project.Stack)
+                {
+                    <li>@technology</li>
+                }
+            </ul>
+            <a class="button" href="@Project.Repository">@Project.Name on GitHub</a>
+        </div>
+
+        @if (Project.Screenshots.Count > 0)
+        {
+            var shot = Project.Screenshots[current];
+            <figure>
+                <img src="@shot.Src" width="@shot.Width" height="@shot.Height" alt="@shot.Alt" loading="lazy" />
+                @if (Project.Screenshots.Count > 1)
+                {
+                    <figcaption role="group" aria-label="@Project.Name screenshots">
+                        @for (var i = 0; i < Project.Screenshots.Count; i++)
+                        {
+                            var index = i;
+                            <button type="button" aria-pressed="@(index == current ? "true" : "false")" @onclick="() => current = index">
+                                @Project.Screenshots[index].Label
+                            </button>
+                        }
+                    </figcaption>
+                }
+            </figure>
+        }
+        else
+        {
+            <ol class="steps">
+                @foreach (var step in Project.Steps)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        }
+    </div>
+</article>
+
+@code {
+    private int current;
+
+    [Parameter, EditorRequired] public Project Project { get; set; } = null!;
+}

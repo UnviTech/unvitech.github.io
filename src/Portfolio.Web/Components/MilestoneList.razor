@@ -1,0 +1,18 @@
+<ol class="milestones">
+    @foreach (var item in Items)
+    {
+        <li>
+            <p class="dates">@item.Dates</p>
+            <h4>@item.Title</h4>
+            <p>@item.Place</p>
+            @if (item.Detail is not null)
+            {
+                <p>@item.Detail</p>
+            }
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Milestone> Items { get; set; } = [];
+}

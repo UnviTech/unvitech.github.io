@@ -1,0 +1,75 @@
+<section id="projects">
+    <div class="query wrap">
+        <h2 class="visually-hidden">Projects</h2>
+
+        <div class="sql" role="group" aria-label="Filter and sort projects">
+            <p><b>SELECT</b> * <b>FROM</b> projects</p>
+            <p>
+                <b>WHERE</b> stack <b>LIKE</b>
+                <select class="string" aria-label="Technology" disabled="@(!ready)" @bind="Technology">
+                    <option value="">'%'</option>
+                    @foreach (var technology in Technologies)
+                    {
+                        <option value="@technology">'%@technology%'</option>
+                    }
+                </select>
+            </p>
+            <p>
+                <b>ORDER BY</b>
+                <select aria-label="Order" disabled="@(!ready)" @bind="Order">
+                    <option value="@ProjectOrder.Started">started</option>
+                    <option value="@ProjectOrder.StartedDescending">started DESC</option>
+                    <option value="@ProjectOrder.Name">name</option>
+                </select>
+            </p>
+        </div>
+
+        <p class="result">
+            <span role="status">(@rows.Count @(rows.Count == 1 ? "row" : "rows") affected)</span>
+            Change an underlined value to filter or sort my projects.
+        </p>
+    </div>
+
+    @foreach (var project in rows)
+    {
+        <ProjectBand @key="project.Name" Project="project" />
+    }
+</section>
+
+@code {
+    private static readonly string[] Technologies =
+        [.. Profile.Projects.SelectMany(project => project.Stack).Distinct()];
+
+    private ProjectQuery query = new();
+    private IReadOnlyList<Project> rows = new ProjectQuery().Run(Profile.Projects);
+
+    // The page is prerendered to HTML, so the controls stay disabled until Blazor can answer them.
+    private bool ready;
+
+    private string Technology
+    {
+        get => query.Technology ?? "";
+        set => Run(query with { Technology = value is "" ? null : value });
+    }
+
+    private ProjectOrder Order
+    {
+        get => query.Order;
+        set => Run(query with { Order = value });
+    }
+
+    private void Run(ProjectQuery next)
+    {
+        query = next;
+        rows = next.Run(Profile.Projects);
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}
